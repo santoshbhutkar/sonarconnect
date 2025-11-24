@@ -98,7 +98,7 @@ public class ProductController {
 
         writer.write(head);
 
-        writer.write("<div class=\"panel-heading\"><h1>" + productName + "</h1></div>");
+        writer.write("<div class=\"panel-heading\"><h1>" + HtmlUtils.htmlEscape(productName) + "</h1></div>");
 
         String output = "<div class=\"panel-body\">" +
                 "<ul>" +

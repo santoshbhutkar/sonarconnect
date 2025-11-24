@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head lang="en">
+    <title>Edit Review - CoffeeShop</title>
+    <!--/*/ <th:block th:include="fragments/head :: head"></th:block> /*/-->
+  </head>
+  <body>
+    <div class="container">
+      <!--/*/ <th:block th:include="fragments/header :: header"></th:block> /*/-->
+      <form th:action="@{/reviews/edit/{id}(id=${review.id})}" method="post" th:object="${review}">
+        <input type="hidden" th:field="*{id}" />
+        <input type="hidden" th:field="*{product}" />
+        <input type="hidden" th:field="*{reviewer}" />
+        <div class="panel panel-default">
+          <div class="panel-heading lead">
+            <span>Edit Review for: <span th:text="${product.productName}"></span></span>
+          </div>
+          <fieldset>
+            <div class="col-lg-12" th:if="${message != null}">
+              <div class="alert alert-success" th:text="${message}"></div>
+            </div>
+            <div class="col-lg-12 form-group" th:classappend="${#fields.hasErrors('rating')} ? 'has-error'">
+              <label class="col-lg-2 control-label" for="rating">Rating *</label>
+              <div class="col-lg-4">
+                <select id="rating" class="form-control" th:field="*{rating}">
+                  <option th:each="i : ${#numbers.sequence(1, 5)}" th:value="${i}" th:text="${i + ' Star' + (i > 1 ? 's' : '')}"></option>
+                </select>
+                <small class="help-block"
+                       th:if="${#fields.hasErrors('rating')}"
+                       th:errors="*{rating}"></small>
+              </div>
+            </div>
+            <div class="col-lg-12 form-group" th:classappend="${#fields.hasErrors('comment')} ? 'has-error'">
+              <label class="col-lg-2" for="comment">Comment</label>
+              <div class="col-lg-6">
+                <textarea id="comment" class="form-control" th:field="*{comment}" rows="5" placeholder="Share your thoughts about this product..."></textarea>
+                <small class="help-block"
+                       th:if="${#fields.hasErrors('comment')}"
+                       th:errors="*{comment}"></small>
+              </div>
+            </div>
+            <div class="col-lg-12 form-group">
+              <label class="col-lg-2"></label>
+              <div class="col-lg-4">
+                <button type="submit" class="btn btn-primary">Update Review</button>
+                <a class="btn btn-default" th:href="@{/reviews/product/{id}(id=${product.id})}">Cancel</a>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>
+
