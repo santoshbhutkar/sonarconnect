@@ -35,6 +35,7 @@
               <th>Description</th>
               <th width="120">Price</th>
               <th width="150">Type</th>
+              <th width="100">Reviews</th>
               <th sec:authorize="hasRole('ROLE_ADMIN')" width="120"></th>
             </tr>
           </thead>
@@ -46,6 +47,11 @@
               <td th:text="${product.description}">Description</td>
               <td th:text="${#numbers.formatDecimal(product.price, 1, 2)}">##.##</td>
               <td th:text="${product.productType}">BREAKFAST</td>
+              <td>
+                <a th:href="@{/reviews/product/{id}(id=${product.id})}" class="btn btn-info btn-sm" title="View Reviews">
+                  <i class="glyphicon glyphicon-comment"></i> Reviews
+                </a>
+              </td>
               <td sec:authorize="hasRole('ROLE_ADMIN')">
                 <a th:href="@{/products/edit/{id}(id=${product.id})}" class="btn btn-primary btn-sm" title="Edit">
                   <i class="glyphicon glyphicon-pencil"></i>
